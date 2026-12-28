@@ -15,7 +15,8 @@ Perp Funding Radar pulls public market endpoints across 4 exchanges (~2,500+ per
 
 - **Read-only public market data** — zero exchange API keys required.
 - **Interval-accurate normalization** — reads live per-contract funding intervals rather than assuming 8h everywhere.
-- **Actionable metrics** — shows Long/Short exchange pair, spread APR, estimated `$/8h per $1k`, mark-price basis, and minimum 24h volume across both legs.
+- **Basis-trap & fee protection** — tags every spread as `✅ CLEAN` (`|Basis| ≤ 0.5%`), `🟡 WATCH`, or `⚠️ BASIS TRAP` (`> 1.5%`), and calculates real 4-leg taker **Fee Break-Even hours** (`Fee BE`).
+- **Clean-only filter (`/clean`)** — strips out high-basis illusions so traders see actionable low-basis spreads first.
 
 ---
 
@@ -31,7 +32,8 @@ Perp Funding Radar pulls public market endpoints across 4 exchanges (~2,500+ per
 
 | Command | Description |
 | :--- | :--- |
-| `/top` | Live cross-exchange funding spreads ranked by APR |
+| `/top` | Live cross-exchange funding spreads ranked by APR (with `CLEAN` / `BASIS TRAP` badges & `Fee BE`) |
+| `/clean` | Filtered low-basis spreads only (`|Basis| ≤ 0.5%`) |
 | `/coin BTC` | Side-by-side funding & mark price breakdown across all 4 exchanges |
 | `/alert 40` | Auto alerts every 5 min when a liquid pair crosses your APR threshold (PRO) |
 | `/watch SOL` | Track specific coins in your personal watchlist (PRO) |
